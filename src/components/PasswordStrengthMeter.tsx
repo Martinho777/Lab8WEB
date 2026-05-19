@@ -19,21 +19,38 @@ export function PasswordStrengthMeter() {
   const progress = strengthProgress[strength]
 
   return (
-    <section>
-      <h1>Medidor de fortaleza de contraseña</h1>
+    <main style={{ maxWidth: '520px', margin: '40px auto', fontFamily: 'Arial' }}>
+      <h1
+        style={{
+          fontSize: '42px',
+          lineHeight: '1.15',
+          marginBottom: '28px',
+          textAlign: 'center',
+        }}
+      >
+        Medidor de fortaleza de contraseña
+      </h1>
 
-      <div>
+      <div style={{ marginBottom: '16px' }}>
         <label htmlFor="password">Contraseña</label>
         <input
           id="password"
           type="password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
+          style={{
+            display: 'block',
+            width: '100%',
+            padding: '10px',
+            marginTop: '10px',
+            boxSizing: 'border-box',
+          }}
         />
       </div>
 
-      <p>Fortaleza actual:</p>
-      <p>{strength}</p>
+      <p>
+        Fortaleza actual: <strong>{strength}</strong>
+      </p>
 
       <div
         role="progressbar"
@@ -41,9 +58,26 @@ export function PasswordStrengthMeter() {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={progress}
+        style={{
+          width: '100%',
+          height: '18px',
+          border: '1px solid #333',
+          borderRadius: '10px',
+          overflow: 'hidden',
+          marginTop: '8px',
+        }}
       >
-        <div>{progress}%</div>
+        <div
+          style={{
+            width: `${progress}%`,
+            height: '100%',
+            transition: 'width 0.2s ease',
+            backgroundColor: '#4caf50',
+          }}
+        />
       </div>
-    </section>
+
+      <p>{progress}%</p>
+    </main>
   )
 }
