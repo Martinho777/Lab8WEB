@@ -54,7 +54,7 @@ Primero configuré el proyecto desde cero usando Vite con React y TypeScript. De
 
 Luego escribí primero los tests de la lógica pura y del componente `PasswordStrengthMeter`, antes de crear la implementación. Al correrlos inicialmente, los tests fallaron porque todavía no existían los archivos de implementación. Ese estado fue guardado en un commit para dejar evidencia de la fase red del ciclo TDD.
 
-Después implementé la función `calculatePasswordStrength` y el componente `PasswordStrengthMeter` hasta que todos los tests pasaron. Finalmente agregué una barra de progreso como indicador visual adicional y dejé configurado el script de coverage.
+Después implementé la función `calculatePasswordStrength` y el componente `PasswordStrengthMeter` hasta que todos los tests pasaron. Finalmente agregué una barra de progreso visual, junto con sus pruebas, para mostrar gráficamente la fortaleza de la contraseña además del texto.
 
 ## Funcionalidad
 
@@ -65,6 +65,14 @@ El componente permite escribir una contraseña y muestra en tiempo real su forta
 - `media`: cuando tiene 8 o más caracteres, pero no tiene números ni símbolos.
 - `fuerte`: cuando tiene 8 o más caracteres y al menos un número.
 - `muy fuerte`: cuando tiene 8 o más caracteres, al menos un número y al menos un símbolo.
+
+Además del texto, el componente muestra una barra de progreso que representa visualmente la fortaleza:
+
+- `vacía`: 0%
+- `débil`: 25%
+- `media`: 50%
+- `fuerte`: 75%
+- `muy fuerte`: 100%
 
 La lógica de cálculo está separada del componente React para mantener mejor organización y facilitar las pruebas unitarias.
 
@@ -78,7 +86,8 @@ El proyecto incluye pruebas para:
 - Edge cases como contraseñas de exactamente 8 caracteres.
 - Regreso al estado `vacía` al borrar el input.
 - Accesibilidad del input usando label.
-- Barra de progreso visual y su actualización.
+- Renderizado de la barra de progreso.
+- Actualización de la barra de progreso cuando la contraseña cambia.
 
 ## Tecnologías utilizadas
 
