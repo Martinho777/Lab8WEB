@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1779164960933" clover="3.2.0">
+  <project timestamp="1779164960933" name="All files">
+    <metrics statements="17" coveredstatements="17" conditionals="10" coveredconditionals="10" methods="3" coveredmethods="3" elements="30" coveredelements="30" complexity="0" loc="17" ncloc="17" packages="2" files="2" classes="2"/>
+    <package name="components">
+      <metrics statements="6" coveredstatements="6" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
+      <file name="PasswordStrengthMeter.tsx" path="C:\Users\Martin\Documents\5o.Semestre\SistemasWeb\Lab8\src\components\PasswordStrengthMeter.tsx">
+        <metrics statements="6" coveredstatements="6" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
+        <line num="7" count="1" type="stmt"/>
+        <line num="16" count="57" type="stmt"/>
+        <line num="18" count="57" type="stmt"/>
+        <line num="19" count="57" type="stmt"/>
+        <line num="21" count="57" type="stmt"/>
+        <line num="31" count="47" type="stmt"/>
+      </file>
+    </package>
+    <package name="utils">
+      <metrics statements="11" coveredstatements="11" conditionals="10" coveredconditionals="10" methods="1" coveredmethods="1"/>
+      <file name="passwordStrength.ts" path="C:\Users\Martin\Documents\5o.Semestre\SistemasWeb\Lab8\src\utils\passwordStrength.ts">
+        <metrics statements="11" coveredstatements="11" conditionals="10" coveredconditionals="10" methods="1" coveredmethods="1"/>
+        <line num="4" count="65" type="cond" truecount="2" falsecount="0"/>
+        <line num="5" count="12" type="stmt"/>
+        <line num="8" count="53" type="cond" truecount="2" falsecount="0"/>
+        <line num="9" count="44" type="stmt"/>
+        <line num="12" count="9" type="stmt"/>
+        <line num="13" count="9" type="stmt"/>
+        <line num="15" count="9" type="cond" truecount="4" falsecount="0"/>
+        <line num="16" count="4" type="stmt"/>
+        <line num="19" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="20" count="2" type="stmt"/>
+        <line num="23" count="3" type="stmt"/>
+      </file>
+    </package>
+  </project>
+</coverage>
