@@ -1,73 +1,97 @@
-# React + TypeScript + Vite
+# Lab 8 - Password Strength Meter
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este proyecto fue desarrollado con React, Vite, TypeScript, Vitest y React Testing Library. El objetivo principal del laboratorio fue practicar el flujo de Test Driven Development (TDD), escribiendo primero los tests y después la implementación.
 
-Currently, two official plugins are available:
+## Instalación
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Para instalar las dependencias del proyecto:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+bun install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Correr el proyecto
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Para correr el proyecto en modo desarrollo:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+bun run dev
 ```
+
+Luego se puede abrir el proyecto en el navegador usando la URL que muestra Vite, normalmente:
+
+```bash
+http://localhost:5173/
+```
+
+## Correr tests
+
+Para ejecutar los tests:
+
+```bash
+bun run test
+```
+
+## Correr coverage
+
+Para generar el reporte de cobertura:
+
+```bash
+bun run test:coverage
+```
+
+## Build del proyecto
+
+Para generar el build de producción:
+
+```bash
+bun run build
+```
+
+## Flujo TDD seguido
+
+Primero configuré el proyecto desde cero usando Vite con React y TypeScript. Después instalé manualmente Vitest, jsdom y React Testing Library para poder hacer pruebas de componentes.
+
+Luego escribí primero los tests de la lógica pura y del componente `PasswordStrengthMeter`, antes de crear la implementación. Al correrlos inicialmente, los tests fallaron porque todavía no existían los archivos de implementación. Ese estado fue guardado en un commit para dejar evidencia de la fase red del ciclo TDD.
+
+Después implementé la función `calculatePasswordStrength` y el componente `PasswordStrengthMeter` hasta que todos los tests pasaron. Finalmente agregué una barra de progreso como indicador visual adicional y dejé configurado el script de coverage.
+
+## Funcionalidad
+
+El componente permite escribir una contraseña y muestra en tiempo real su fortaleza:
+
+- `vacía`: cuando no hay contraseña.
+- `débil`: cuando tiene menos de 8 caracteres.
+- `media`: cuando tiene 8 o más caracteres, pero no tiene números ni símbolos.
+- `fuerte`: cuando tiene 8 o más caracteres y al menos un número.
+- `muy fuerte`: cuando tiene 8 o más caracteres, al menos un número y al menos un símbolo.
+
+La lógica de cálculo está separada del componente React para mantener mejor organización y facilitar las pruebas unitarias.
+
+## Pruebas realizadas
+
+El proyecto incluye pruebas para:
+
+- Renderizado del input de contraseña.
+- Estado inicial `vacía`.
+- Contraseñas débiles, medias, fuertes y muy fuertes.
+- Edge cases como contraseñas de exactamente 8 caracteres.
+- Regreso al estado `vacía` al borrar el input.
+- Accesibilidad del input usando label.
+- Barra de progreso visual y su actualización.
+
+## Tecnologías utilizadas
+
+- React
+- Vite
+- TypeScript
+- Vitest
+- React Testing Library
+- user-event
+- jsdom
+
+## Entrega
+
+Para la entrega se debe subir el repositorio a GitHub incluyendo el código fuente, el archivo de lock correspondiente a Bun y este README.
+
+No se debe subir la carpeta `node_modules`.
